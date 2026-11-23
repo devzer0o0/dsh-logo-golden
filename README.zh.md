@@ -3,13 +3,24 @@
 DeepSeek Harness 侧栏品牌组合的抛光黄金版本 —— 鲸鱼图标、`deepseek` 字标与 HARNESS
 铭牌，全部用原始矢量绘制，并有一道斜向金属光带每三秒完整掠过整个组合。
 
-![光带掠过品牌组合](docs/sweep-strip.png)
+![DSH 侧栏中的黄金品牌组合](docs/screenshot-overview-light.png)
 
-<sub>一个周期中的五帧，取自真实 DSH 宿主：光带从鲸鱼进入，穿过字标，抵达 HARNESS
-铭牌，随后组合回到静止的金色。</sub>
+<sub>插件在真实 DSH 宿主中的样子：黄金组合占据侧栏的品牌插槽，位于工作区列表之上。
+浅色主题。</sub>
 
 本仓库是插件 `dsh-logo-golden` 的独立分发版：完整源码、测试与构建
 所需预设都在这里，新克隆下 `pnpm install && pnpm build` 即可工作，不依赖其它检出。
+
+## 截图
+
+![同一宿主中的深色主题](docs/screenshot-overview-dark.png)
+
+<sub>同一会话的深色主题。材质由原始矢量绘制而非位图，因此组合在两种背景上都成立。</sub>
+
+![光带掠过品牌组合](docs/screenshot-brand-sweep.png)
+
+<sub>一个周期中的四帧，取自真实侧栏：光带从鲸鱼进入，穿过字标，抵达 HARNESS
+铭牌，随后组合回到静止的金色。</sub>
 
 ## 它做了什么
 

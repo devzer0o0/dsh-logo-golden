@@ -5,16 +5,28 @@ mark, the `deepseek` wordmark and the HARNESS plate — drawn from the original
 vectors, with a diagonal metal sweep that crosses the whole lockup every three
 seconds.
 
-![The sweep crossing the lockup](docs/sweep-strip.png)
+![The DSH sidebar with the gold brand lockup](docs/screenshot-overview-light.png)
 
-<sub>Five frames of one cycle, captured from a live DSH host: the beam enters at
-the whale, crosses the wordmark, reaches the HARNESS plate, and the lockup
-returns to the resting gold.</sub>
+<sub>The plugin in a live DSH host: the gold lockup takes the sidebar's brand
+slot, above the workspace list. Light theme.</sub>
 
 This repository is the standalone distribution of the plugin
 `dsh-logo-golden`. It carries the full source, the test
 suite and the build preset it needs, so `pnpm install && pnpm build` works in a
 fresh clone with nothing else checked out.
+
+## Screenshots
+
+![The same host in dark theme](docs/screenshot-overview-dark.png)
+
+<sub>The same session in dark theme. The material is drawn from the original
+vectors rather than a bitmap, so the lockup holds up on both backgrounds.</sub>
+
+![The sweep crossing the lockup](docs/screenshot-brand-sweep.png)
+
+<sub>Four frames of one cycle, captured from the live sidebar: the beam enters at
+the whale, crosses the wordmark, reaches the HARNESS plate, and the lockup
+returns to the resting gold.</sub>
 
 ## What it does
 
