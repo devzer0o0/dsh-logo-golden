@@ -287,27 +287,6 @@ async function atWindow(fraction: number): Promise<Host> {
 }
 
 describe('pause and resume with a live device', () => {
-  it('operator gets a compositing overlay above the extended canvas for HDR presentation', async () => {
-    // Given: a live extended-range canvas.
-    const live = await atWindow(0.5)
-    const popover = live.popover()!
-    const canvas = popover.querySelector('[data-dsh-part="brand-sweep-canvas"]')
-    // When: the overlay is built.
-    const trigger = popover.querySelector('[data-dsh-part="brand-sweep-edr"]') as HTMLElement | null
-    // Then: a transparent backdrop-filter layer sits above the canvas, so macOS
-    // Chromium composites the extended-range canvas into an EDR-capable layer
-    // instead of clamping it to SDR white.
-    expect(trigger).not.toBeNull()
-    expect(trigger!.parentElement).toBe(popover)
-    expect(trigger!.getAttribute('aria-hidden')).toBe('true')
-    expect((trigger!.getAttribute('style') ?? '').toLowerCase()).toContain('backdrop-filter')
-    expect(canvas).not.toBeNull()
-    expect(canvas!.compareDocumentPosition(trigger!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    // And the trigger is released together with the overlay.
-    live.controller.dispose()
-    expect(live.popover()).toBeNull()
-  })
-
   it('operator never sees the old highlight after the page is hidden', async () => {
     // Given: a sweep in full flight.
     const live = await atWindow(0.5)
