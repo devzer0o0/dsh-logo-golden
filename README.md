@@ -101,8 +101,11 @@ returns to the resting gold.</sub>
 - **Extended range, honestly reported.** The canvas asks for
   `rgba16float` with `toneMapping: 'extended'` behind transparency and targets a
   1600 nit short-time peak at the core against the display's reference white. A
-  value read back offscreen proves the *shader* produced over-unity light; the
-  diagnostic never claims a screen measurement it did not take.
+  transparent 2×2 px `backdrop-filter` layer stays above the canvas so macOS
+  Chromium (Electron 44 / Chromium 152) composites the over-unity output into an
+  EDR layer instead of clamping it to SDR white. A value read back offscreen
+  proves the *shader* produced over-unity light; the diagnostic never claims a
+  screen measurement it did not take.
 - **A fallback that is still the brand.** Without WebGPU, without the popover
   API, or under `prefers-reduced-motion: reduce`, the static gold lockup stands
   alone — same vectors, same geometry, no motion.

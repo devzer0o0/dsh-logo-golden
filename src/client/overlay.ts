@@ -139,6 +139,17 @@ export interface OverlayState {
 
 const POPOVER_PART = 'brand-sweep'
 const CANVAS_PART = 'brand-sweep-canvas'
+/**
+ * Tiny transparent overlay that forces the page through a composited layer.
+ *
+ * On macOS Chromium (including Electron 44 / Chromium 152), a WebGPU canvas
+ * with `toneMapping: 'extended'` is still clamped to SDR during presentation
+ * unless the page contains a composited `backdrop-filter` layer
+ * (Chromium issue 567321057). Keeping a transparent 2x2 px backdrop-filter
+ * overlay above the canvas makes values above 1.0 reach the screen without
+ * changing any visible pixels.
+ */
+const EDR_COMPOSITING_PART = 'brand-sweep-edr'
 
 /** Reduced-motion query: the sweep is off, the static gold stays. */
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
@@ -609,6 +620,27 @@ export class BrandSweepController {
       'visibility:hidden',
     ].join(';')
     shell.append(canvas)
+    if (this.effectiveMode.endsWith('/extended')) {
+      const compositing = document.createElement('div')
+      compositing.dataset.dshPart = EDR_COMPOSITING_PART
+      compositing.setAttribute('aria-hidden', 'true')
+      compositing.style.cssText = [
+        'position:absolute',
+        'left:0',
+        'top:0',
+        'width:2px',
+        'height:2px',
+        'margin:0',
+        'padding:0',
+        'border:0',
+        'background:transparent',
+        'pointer-events:none',
+        'backdrop-filter:blur(1px)',
+        '-webkit-backdrop-filter:blur(1px)',
+      ].join(';')
+      shell.append(compositing)
+      diag.record('edr-compositing', { method: 'backdrop-filter' })
+    }
     document.body.append(shell)
     try {
       ;(shell as unknown as { showPopover(): void }).showPopover()
