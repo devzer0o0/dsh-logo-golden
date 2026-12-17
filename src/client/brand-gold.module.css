@@ -87,3 +87,17 @@
     transform: none;
   }
 }
+
+/*
+ * The sweep popover is appended to document.body, so the host's macOS drag
+ * subtraction (body > :not(#root)) marks it no-drag. The popover itself is
+ * pointer-transparent, but its ::backdrop still covers the whole window and
+ * inherits that no-drag region, which breaks native window dragging even
+ * while the popover is merely open (including between sweeps). Reset the
+ * backdrop only, scoped to this plugin's own part id: the host's window drag
+ * geometry stays untouched for every other element, popover and dialog.
+ */
+[data-dsh-part="brand-sweep"]::backdrop {
+  -webkit-app-region: initial !important;
+  app-region: initial !important;
+}

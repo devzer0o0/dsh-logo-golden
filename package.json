@@ -1,7 +1,7 @@
 {
   "name": "dsh-logo-golden",
   "description": "HDR高亮黄金SSR大肥鱼brand，闪瞎***",
-  "version": "0.4.19",
+  "version": "0.4.20",
   "icon": "icon.svg",
   "type": "module",
   "main": "lib/index.js",
